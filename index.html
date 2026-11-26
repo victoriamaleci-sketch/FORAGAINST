@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR/AGAINST</title>
+
+    <style>
+        body {
+            background: #F5F5F0;
+            color: black;
+            font-family: Aptos, Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 25px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 65px);
+            max-width: 850px;
+            margin: 30px auto;
+            line-height: 1.05;
+        }
+
+        button {
+            background: transparent;
+            border: 2px solid black;
+            padding: 18px 35px;
+            margin: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: black;
+            color: #FF6920;
+        }
+
+        footer {
+            border-top: 1px solid black;
+            padding: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>FOR/AGAINST</header>
+
+    <main>
+        <p>INAUGURAL EDITION — 001</p>
+
+        <h1>Is the art market less ethical 
+            than the stock market?</h1>
+
+        <div>
+            <button onclick="vote('FOR')">FOR</button>
+            <button onclick="vote('AGAINST')">AGAINST</button>
+        </div>
+
+        <p id="result">Cast your vote.</p>
+
+    </main>
+
+    <footer>
+        MARCH 24, 2027 · 5–7 PM · NYU BARNEY BUILDING
+    </footer>
+
+    <script>
+        let votesFor = 0;
+        let votesAgainst = 0;
+
+        function vote(side) {
+            if (side === 'FOR') {
+                votesFor++;
+            } else {
+                votesAgainst++;
+            }
+
+            let total = votesFor + votesAgainst;
+            let percentage = Math.round(votesFor / total * 100);
+
+            document.getElementById('result').innerText =
+                'FOR ' + percentage + '% — AGAINST ' +
+                (100 - percentage) + '%';
+        }
+    </script>
+
+</body>
+</html>
