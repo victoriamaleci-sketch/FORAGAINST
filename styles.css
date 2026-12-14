@@ -1,0 +1,126 @@
+:root {
+  --purple: #B700FF;
+  --black: #000;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--black); }
+body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
+
+.page-canvas {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  margin: 0 auto;
+  background: var(--black);
+}
+.page-canvas > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desktop-canvas { display: block; }
+.mobile-canvas { display: none; }
+
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  text-decoration: none;
+}
+.hotspot:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+/* Desktop header hotspots — same Figma header geometry on all desktop screens. */
+.d-home    { left: 2.0%;  top: 1.2%; width: 13.5%; height: 7.0%; }
+.d-about   { left: 50.4%; top: 1.2%; width: 7.1%;  height: 7.0%; }
+.d-debate  { left: 57.4%; top: 1.2%; width: 7.2%;  height: 7.0%; }
+.d-contact { left: 65.0%; top: 1.2%; width: 8.8%;  height: 7.0%; }
+
+/* Home vote buttons. */
+.d-vote-for     { left: 13.40%; top: 66.12%; width: 27.78%; height: 10.28%; }
+.d-vote-against { left: 58.82%; top: 66.12%; width: 27.78%; height: 10.28%; }
+
+.vote-percentage {
+  position: absolute;
+  z-index: 6;
+  transform: translateX(-50%);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+.desktop-canvas .vote-percentage {
+  top: 77.55%;
+  font-size: clamp(13px, 1.67vw, 24px);
+}
+.desktop-canvas .vote-for-number { left: 27.29%; }
+.desktop-canvas .vote-against-number { left: 72.71%; }
+
+/* Mobile header / hamburger. */
+.m-home { left: 4.0%; top: 0.4%; width: 38%; height: 5.1%; }
+.m-menu { right: 2.2%; top: 0.2%; width: 15%; height: 5.4%; }
+
+.mobile-canvas .m-vote-for {
+  left: 21.14%; top: 55.75%; width: 57.63%; height: 7.82%;
+}
+.mobile-canvas .m-vote-against {
+  left: 21.14%; top: 68.05%; width: 57.63%; height: 7.82%;
+}
+.mobile-canvas .vote-percentage {
+  font-size: clamp(14px, 4.55vw, 20px);
+}
+.mobile-canvas .vote-for-number {
+  left: 50%; top: 64.05%;
+}
+.mobile-canvas .vote-against-number {
+  left: 50%; top: 76.36%;
+}
+
+/* Mobile slide-over uses Giovanni's exported Menu.svg exactly. */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  overflow-y: auto;
+  background: #000;
+}
+.mobile-menu-overlay.open { display: block; }
+.mobile-menu-inner {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+.mobile-menu-inner img { width: 100%; height: auto; display: block; }
+.menu-close   { left: 82.0%; top: 0%;    width: 18%; height: 7.5%; }
+.menu-about   { left: 0%;    top: 7.3%;  width: 100%; height: 20.8%; }
+.menu-debate  { left: 0%;    top: 28.1%; width: 100%; height: 20.4%; }
+.menu-contact { left: 0%;    top: 48.5%; width: 100%; height: 20.4%; }
+/* Attend / Watch live remain visually exactly as supplied; no destination was added. */
+
+@media (max-width: 767px) {
+  .desktop-canvas { display: none; }
+  .mobile-canvas { display: block; }
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-overlay { display: none !important; }
+}
