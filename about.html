@@ -15,6 +15,10 @@
       <a class="hotspot d-about" href="about.html" aria-label="About"></a>
       <a class="hotspot d-debate" href="debate.html" aria-label="Debate"></a>
       <a class="hotspot d-contact" href="contact.html" aria-label="Contact"></a>
+      <button class="hotspot d-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot d-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
+      <button class="hotspot d-about-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot d-about-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
       
     </div>
 
@@ -22,6 +26,8 @@
       <img src="assets/mobile/about.svg" alt="FORAGAINST — About">
       <a class="hotspot m-home" href="index.html" aria-label="FORAGAINST home"></a>
       <button class="hotspot m-menu" type="button" data-menu-open aria-label="Open menu"></button>
+      <button class="hotspot m-about-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot m-about-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
       
     </div>
   </main>
@@ -33,6 +39,17 @@
       <a class="hotspot menu-about" href="about.html" aria-label="About"></a>
       <a class="hotspot menu-debate" href="debate.html" aria-label="Debate"></a>
       <a class="hotspot menu-contact" href="contact.html" aria-label="Contact"></a>
+      <button class="hotspot menu-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot menu-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
+    </div>
+  </div>
+
+
+  <div class="action-modal" id="action-modal" aria-hidden="true">
+    <div class="action-modal-card" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
+      <button class="action-modal-close" type="button" data-modal-close aria-label="Close">×</button>
+      <h2 id="action-modal-title"></h2>
+      <p id="action-modal-copy"></p>
     </div>
   </div>
 

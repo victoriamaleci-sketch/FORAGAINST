@@ -55,24 +55,6 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 .d-vote-for     { left: 13.40%; top: 66.12%; width: 27.78%; height: 10.28%; }
 .d-vote-against { left: 58.82%; top: 66.12%; width: 27.78%; height: 10.28%; }
 
-.vote-percentage {
-  position: absolute;
-  z-index: 6;
-  transform: translateX(-50%);
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 700;
-  color: var(--black);
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-  letter-spacing: -0.02em;
-}
-.desktop-canvas .vote-percentage {
-  top: 77.55%;
-  font-size: clamp(13px, 1.67vw, 24px);
-}
-.desktop-canvas .vote-for-number { left: 27.29%; }
-.desktop-canvas .vote-against-number { left: 72.71%; }
 
 /* Mobile header / hamburger. */
 .m-home { left: 4.0%; top: 0.4%; width: 38%; height: 5.1%; }
@@ -83,15 +65,6 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 }
 .mobile-canvas .m-vote-against {
   left: 21.14%; top: 68.05%; width: 57.63%; height: 7.82%;
-}
-.mobile-canvas .vote-percentage {
-  font-size: clamp(14px, 4.55vw, 20px);
-}
-.mobile-canvas .vote-for-number {
-  left: 50%; top: 64.05%;
-}
-.mobile-canvas .vote-against-number {
-  left: 50%; top: 76.36%;
 }
 
 /* Mobile slide-over uses Giovanni's exported Menu.svg exactly. */
@@ -114,7 +87,7 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 .menu-about   { left: 0%;    top: 7.3%;  width: 100%; height: 20.8%; }
 .menu-debate  { left: 0%;    top: 28.1%; width: 100%; height: 20.4%; }
 .menu-contact { left: 0%;    top: 48.5%; width: 100%; height: 20.4%; }
-/* Attend / Watch live remain visually exactly as supplied; no destination was added. */
+/* Attend keeps Giovanni's supplied artwork. The former Watch live areas are overlaid as Apply instead. */
 
 @media (max-width: 767px) {
   .desktop-canvas { display: none; }
@@ -123,4 +96,192 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 
 @media (min-width: 768px) {
   .mobile-menu-overlay { display: none !important; }
+}
+
+
+/* Clickable layers for the visible buttons in Giovanni's exported artwork. */
+.d-attend { left: 74.1%; top: 1.55%; width: 8.5%; height: 5.7%; }
+.d-watch  { left: 84.8%; top: 1.55%; width: 10.7%; height: 5.7%; }
+
+.d-about-attend { left: 5.2%; top: 65.1%; width: 18.8%; height: 7.0%; }
+.d-about-watch  { left: 25.3%; top: 65.1%; width: 23.5%; height: 7.0%; }
+.m-about-attend { left: 13.0%; top: 67.0%; width: 74.0%; height: 5.2%; }
+.m-about-watch  { left: 13.0%; top: 75.4%; width: 74.0%; height: 5.2%; }
+
+.d-contact-email { left: 18.4%; top: 57.2%; width: 62.7%; height: 8.2%; }
+.m-contact-email { left: 14.0%; top: 51.8%; width: 72.0%; height: 7.2%; }
+
+.menu-attend { left: 0%; top: 69.0%; width: 100%; height: 15.4%; }
+.menu-watch  { left: 0%; top: 84.4%; width: 100%; height: 15.6%; }
+
+/* Hidden until a button that has no final external URL is clicked. */
+.action-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,.72);
+}
+.action-modal.open { display: flex; }
+.action-modal-card {
+  position: relative;
+  width: min(560px, 92vw);
+  background: #B700FF;
+  color: #000;
+  border: 2px solid #000;
+  padding: 34px 32px 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.15;
+}
+.action-modal-card h2 {
+  margin: 0 40px 18px 0;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: .95;
+}
+.action-modal-card p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.28;
+  font-weight: 700;
+}
+.action-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: 42px/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+
+/* "Apply instead" replaces the former "Watch live" label without changing the page layout. */
+.d-watch,
+.d-about-watch,
+.m-about-watch,
+.menu-watch {
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Desktop header pill. */
+.d-watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Large About-page buttons. */
+.d-about-watch,
+.m-about-watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--purple);
+  border: 1px solid var(--black);
+  border-radius: 999px;
+  color: var(--black);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.d-about-watch { font-size: clamp(24px, 2.65vw, 39px); }
+.m-about-watch { font-size: clamp(30px, 9vw, 44px); }
+
+/* Mobile navigation row. */
+.menu-watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,.6);
+  color: var(--white);
+  font-size: clamp(34px, 11vw, 52px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Live vote percentages: exact positions of Giovanni's percentage graphics.
+   These layers cover the placeholder 43% / 57% artwork and display database results. */
+.desktop-vote-result {
+  position: absolute;
+  z-index: 6;
+  top: 77.59%;
+  width: 27.78%;
+  height: 4.03%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, 1.35vw, 18px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.d-result-for { left: 13.40%; }
+.d-result-against { left: 58.82%; }
+
+.mobile-vote-meter {
+  position: absolute;
+  z-index: 6;
+  left: 77.50%;
+  top: 55.75%;
+  width: 12.73%;
+  height: 20.10%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(13px, 4.55vw, 20px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.mobile-vote-meter-for,
+.mobile-vote-meter-against {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mobile-vote-meter-for {
+  flex: 108 0 0;
+  background: var(--black);
+  color: var(--white);
+}
+.mobile-vote-meter-against {
+  flex: 140 0 0;
+  background: var(--white);
+  color: var(--black);
+}
+
+.hotspot[data-vote]:disabled { cursor: wait; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

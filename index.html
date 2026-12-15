@@ -15,20 +15,24 @@
       <a class="hotspot d-about" href="about.html" aria-label="About"></a>
       <a class="hotspot d-debate" href="debate.html" aria-label="Debate"></a>
       <a class="hotspot d-contact" href="contact.html" aria-label="Contact"></a>
-      <button class="hotspot d-vote-for" type="button" aria-label="Vote FOR"></button>
-      <button class="hotspot d-vote-against" type="button" aria-label="Vote AGAINST"></button>
-      <span class="vote-percentage vote-for-number">0%</span>
-      <span class="vote-percentage vote-against-number">0%</span>
+      <button class="hotspot d-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot d-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
+      <button class="hotspot d-vote-for" type="button" data-vote="for" aria-label="Vote FOR"></button>
+      <button class="hotspot d-vote-against" type="button" data-vote="against" aria-label="Vote AGAINST"></button>
+      <div class="desktop-vote-result d-result-for" aria-hidden="true"><span data-for-pct>—%</span></div>
+      <div class="desktop-vote-result d-result-against" aria-hidden="true"><span data-against-pct>—%</span></div>
     </div>
 
     <div class="page-canvas mobile-canvas">
       <img src="assets/mobile/home.svg" alt="FORAGAINST — Is the art market less ethical than the stock market?">
       <a class="hotspot m-home" href="index.html" aria-label="FORAGAINST home"></a>
       <button class="hotspot m-menu" type="button" data-menu-open aria-label="Open menu"></button>
-      <button class="hotspot m-vote-for" type="button" aria-label="Vote FOR"></button>
-      <button class="hotspot m-vote-against" type="button" aria-label="Vote AGAINST"></button>
-      <span class="vote-percentage vote-for-number">0%</span>
-      <span class="vote-percentage vote-against-number">0%</span>
+      <button class="hotspot m-vote-for" type="button" data-vote="for" aria-label="Vote FOR"></button>
+      <button class="hotspot m-vote-against" type="button" data-vote="against" aria-label="Vote AGAINST"></button>
+      <div class="mobile-vote-meter" aria-hidden="true">
+        <div class="mobile-vote-meter-for"><span data-for-pct>—%</span></div>
+        <div class="mobile-vote-meter-against"><span data-against-pct>—%</span></div>
+      </div>
     </div>
   </main>
 
@@ -39,9 +43,22 @@
       <a class="hotspot menu-about" href="about.html" aria-label="About"></a>
       <a class="hotspot menu-debate" href="debate.html" aria-label="Debate"></a>
       <a class="hotspot menu-contact" href="contact.html" aria-label="Contact"></a>
+      <button class="hotspot menu-attend" type="button" data-attend aria-label="Attend"></button>
+      <button class="hotspot menu-watch" type="button" data-apply aria-label="Apply instead">Apply instead</button>
     </div>
   </div>
 
+
+  <div class="action-modal" id="action-modal" aria-hidden="true">
+    <div class="action-modal-card" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
+      <button class="action-modal-close" type="button" data-modal-close aria-label="Close">×</button>
+      <h2 id="action-modal-title"></h2>
+      <p id="action-modal-copy"></p>
+    </div>
+  </div>
+
+  <div id="vote-status" class="sr-only" aria-live="polite"></div>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
