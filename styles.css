@@ -234,7 +234,7 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 
 /* Exact hit areas for the original artwork. */
 .d-attend { left:75.1389%; width:6.9444%; top:2.7138%; height:4.2763%; }
-.d-watch { left:87.5%; width:6.9444%; top:2.7138%; height:4.2763%; }
+.d-watch { left:84.7917%; width:6.9444%; top:2.7138%; height:4.2763%; }
 body:has(img[src="assets/desktop/contact.svg"]) .d-attend, body:has(img[src="assets/desktop/contact.svg"]) .d-watch { top:2.5287%; height:3.9847%; }
 .d-about-attend { left:5.5903%; top:70.1891%; width:17.5694%; height:6.4967%; }
 .d-about-watch { left:25.3819%; top:70.1069%; width:22.2917%; height:6.6612%; }
