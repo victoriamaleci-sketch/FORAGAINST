@@ -87,7 +87,7 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 .menu-about   { left: 0%;    top: 7.3%;  width: 100%; height: 20.8%; }
 .menu-debate  { left: 0%;    top: 28.1%; width: 100%; height: 20.4%; }
 .menu-contact { left: 0%;    top: 48.5%; width: 100%; height: 20.4%; }
-/* Attend keeps Giovanni's supplied artwork. The former Watch live areas are overlaid as Apply instead. */
+/* Apply is drawn directly in the SVG artwork. */
 
 @media (max-width: 767px) {
   .desktop-canvas { display: none; }
@@ -158,60 +158,6 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
   cursor: pointer;
 }
 
-
-/* "Apply instead" replaces the former "Watch live" label without changing the page layout. */
-.d-watch,
-.d-about-watch,
-.m-about-watch,
-.menu-watch {
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1;
-  text-align: center;
-}
-
-/* Desktop header pill. */
-.d-watch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--black);
-  border: 1px solid var(--white);
-  border-radius: 999px;
-  color: var(--white);
-  font-size: clamp(11px, 1.1vw, 16px);
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-/* Large About-page buttons. */
-.d-about-watch,
-.m-about-watch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--purple);
-  border: 1px solid var(--black);
-  border-radius: 999px;
-  color: var(--black);
-  font-weight: 700;
-  white-space: nowrap;
-}
-.d-about-watch { font-size: clamp(24px, 2.65vw, 39px); }
-.m-about-watch { font-size: clamp(30px, 9vw, 44px); }
-
-/* Mobile navigation row. */
-.menu-watch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--black);
-  border-top: 1px solid rgba(255,255,255,.6);
-  color: var(--white);
-  font-size: clamp(34px, 11vw, 52px);
-  font-weight: 700;
-  white-space: nowrap;
-}
 
 /* Live vote percentages: exact positions of Giovanni's percentage graphics.
    These layers cover the placeholder 43% / 57% artwork and display database results. */
@@ -285,3 +231,14 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* Exact hit areas for the original artwork. */
+.d-attend { left:75.1389%; width:6.9444%; top:2.7138%; height:4.2763%; }
+.d-watch { left:87.5%; width:6.9444%; top:2.7138%; height:4.2763%; }
+body:has(img[src="assets/desktop/contact.svg"]) .d-attend, body:has(img[src="assets/desktop/contact.svg"]) .d-watch { top:2.5287%; height:3.9847%; }
+.d-about-attend { left:5.5903%; top:70.1891%; width:17.5694%; height:6.4967%; }
+.d-about-watch { left:25.3819%; top:70.1069%; width:22.2917%; height:6.6612%; }
+.m-about-attend { left:21.4773%; top:67.1147%; width:57.5%; height:4.7192%; }
+.m-about-watch { left:13.5227%; top:75.2987%; width:72.9545%; height:4.8387%; }
+.menu-attend { top:63.2845%; height:18.6192%; }
+.menu-watch { top:81.9038%; height:18.0962%; }
