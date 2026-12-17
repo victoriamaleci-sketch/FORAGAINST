@@ -61,10 +61,10 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 .m-menu { right: 2.2%; top: 0.2%; width: 15%; height: 5.4%; }
 
 .mobile-canvas .m-vote-for {
-  left: 21.14%; top: 55.75%; width: 57.63%; height: 7.82%;
+  left: 16.14%; top: 53.49%; width: 67.73%; height: 7.13%;
 }
 .mobile-canvas .m-vote-against {
-  left: 21.14%; top: 68.05%; width: 57.63%; height: 7.82%;
+  left: 16.14%; top: 67.42%; width: 67.73%; height: 7.13%;
 }
 
 /* Mobile slide-over uses Giovanni's exported Menu.svg exactly. */
@@ -183,39 +183,27 @@ body { font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; }
 .d-result-for { left: 13.40%; }
 .d-result-against { left: 58.82%; }
 
-.mobile-vote-meter {
+.mobile-vote-result {
   position: absolute;
   z-index: 6;
-  left: 77.50%;
-  top: 55.75%;
-  width: 12.73%;
-  height: 20.10%;
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
   border: 1px solid var(--white);
   border-radius: 999px;
+  color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(13px, 4.55vw, 20px);
+  font-size: clamp(13px, 4.25vw, 20px);
   font-weight: 700;
   line-height: 1;
   pointer-events: none;
 }
-.mobile-vote-meter-for,
-.mobile-vote-meter-against {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.m-result-for {
+  left: 17.27%; top: 61.59%; width: 65.45%; height: 2.27%;
 }
-.mobile-vote-meter-for {
-  flex: 108 0 0;
-  background: var(--black);
-  color: var(--white);
-}
-.mobile-vote-meter-against {
-  flex: 140 0 0;
-  background: var(--white);
-  color: var(--black);
+.m-result-against {
+  left: 17.27%; top: 75.61%; width: 65.45%; height: 2.27%;
 }
 
 .hotspot[data-vote]:disabled { cursor: wait; }
